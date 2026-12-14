@@ -1,9 +1,10 @@
 { pkgs, ... }: {
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "lua";
 
     settings = {
-      input = {
+      config.input = {
         follow_mouse = 2;
         accel_profile = "flat";
         sensitivity = 0;
@@ -16,80 +17,72 @@
         };
       };
 
-      env = [
-        "HYPRCURSOR_THEME,rose-pine-hyprcursor"
-        "HYPRCURSOR_SIZE,24"
-        "XCURSOR_THEME,rose-pine-hyprcursor"
-        "XCURSOR_SIZE,24"
-        "NIXOS_OZONE_WL, 1"
-      ];
-
-      device = [
-        {
-          name = "rapoo-rapoo-gaming-device";
-          sensitivity = -0.5;
-        }
-      ];
+      device = {
+        name = "rapoo-rapoo-gaming-device";
+        sensitivity = -0.5;
+      };
 
       monitor = [
-        "HDMI-A-1, 2560x1440@144.00, 1920x0, 1"
-        "eDP-1, preferred, 0x0, 1"
+        { output = "HDMI-A-1"; mode = "2560x1440@144.00"; position = "1920x0"; scale = 1; }
+        { output = "eDP-1"; mode = "preferred"; position = "0x0"; scale = 1; }
       ];
 
-      bind = [
-      	"SUPER_SHIFT, R, exec, hyprctl reload"
-        "SUPER, Q, killactive"
-        "SUPER, F, fullscreen, toggle"
-
-        "SUPER_SHIFT, H, movewindow, l"
-        "SUPER_SHIFT, J, movewindow, d"
-        "SUPER_SHIFT, K, movewindow, u"
-        "SUPER_SHIFT, L, movewindow, r"
-
-        "SUPER, H, movefocus, l"
-        "SUPER, J, movefocus, d"
-        "SUPER, K, movefocus, u"
-        "SUPER, L, movefocus, r"
-
-        "SUPER, B, exec, firefox"
-        "SUPER, T, exec, ghostty"
-        "SUPER, D, exec, rofi -show drun"
-
-      	"SUPER_SHIFT, minus, movetoworkspacesilent, special"
-      	"SUPER_SHIFT, equal, movetoworkspacesilent, 1"
-      	"SUPER, minus, togglespecialworkspace"
-
-        "SUPER_SHIFT, S, exec, bash -lc 'grim -g \"$(slurp)\" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png'"
-
-        ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-        ", XF86AudioMicMute,     exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-        ", XF86AudioMute,        exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-        ", XF86MonBrightnessDown, exec, brightnessctl set 10%-"
-        ", XF86MonBrightnessUp,   exec, brightnessctl set +10%"
-      ];
-
-      workspace = [
-      	"special:scratchpad, float"
-      	"special:scratchpad, move center"
-      	"special:scratchpad, size 50% 50%"
-      ];
-
-      "exec-once" = [
-        "waybar"
-        "hypridle"
-        "hyprpaper"
-        "nm-applet --indicator"
-        "otd-daemon"
-        "dex --autostart --environment hyprland"
-        "hyprctl setcursor rose-pine-hyprcursor 24"
-      ];
+      window_rule = {
+        name = "scratchpad";
+        match.workspace = "special:scratchpad";
+        float = true;
+        center = true;
+        size = "monitor_w*0.5 monitor_h*0.5";
+      };
     };
+
+    extraConfig = ''
+      hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
+      hl.env("HYPRCURSOR_SIZE", "24")
+      hl.env("XCURSOR_THEME", "rose-pine-hyprcursor")
+      hl.env("XCURSOR_SIZE", "24")
+      hl.env("NIXOS_OZONE_WL", "1")
+
+      local bind = hl.bind
+      local dsp = hl.dsp
+      bind("SUPER + SHIFT + R", dsp.exec_cmd("hyprctl reload"))
+      bind("SUPER + Q", dsp.window.close())
+      bind("SUPER + F", dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
+
+      for key, direction in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
+        bind("SUPER + " .. key, dsp.focus({ direction = direction }))
+        bind("SUPER + SHIFT + " .. key, dsp.window.move({ direction = direction }))
+      end
+
+      bind("SUPER + B", dsp.exec_cmd("firefox"))
+      bind("SUPER + T", dsp.exec_cmd("ghostty"))
+      bind("SUPER + D", dsp.exec_cmd("rofi -show drun"))
+      bind("SUPER + SHIFT + minus", dsp.window.move({ workspace = "special:scratchpad", follow = false }))
+      bind("SUPER + SHIFT + equal", dsp.window.move({ workspace = 1, follow = false }))
+      bind("SUPER + minus", dsp.workspace.toggle_special("scratchpad"))
+      bind("SUPER + SHIFT + S", dsp.exec_cmd([[bash -lc 'grim -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png']]))
+
+      bind("XF86AudioLowerVolume", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+      bind("XF86AudioRaiseVolume", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
+      bind("XF86AudioMicMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
+      bind("XF86AudioMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+      bind("XF86MonBrightnessDown", dsp.exec_cmd("brightnessctl set 10%-"))
+      bind("XF86MonBrightnessUp", dsp.exec_cmd("brightnessctl set +10%"))
+
+      hl.on("hyprland.start", function()
+        hl.exec_cmd("waybar")
+        hl.exec_cmd("hypridle")
+        hl.exec_cmd("hyprpaper")
+        hl.exec_cmd("nm-applet --indicator")
+        hl.exec_cmd("otd-daemon")
+        hl.exec_cmd("dex --autostart --environment hyprland")
+        hl.exec_cmd("hyprctl setcursor rose-pine-hyprcursor 24")
+      end)
+    '';
   };
 
   home.packages = with pkgs; [
     grim slurp brightnessctl wl-clipboard
-    hyprcursor hypridle hyprpaper hyprlock 
+    hyprcursor hypridle hyprpaper hyprlock
   ];
 }
-
