@@ -31,6 +31,7 @@
     gimp
     vial
     lean4
+    go
     cargo
     rustc
     clang-tools
