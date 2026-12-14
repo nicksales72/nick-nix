@@ -31,6 +31,7 @@
   services.openssh.enable = true;
 
   security.polkit.enable = true;
+  security.pam.services.hyprlock = {};
 
   system.stateVersion = "26.11";
 
