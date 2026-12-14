@@ -1,9 +1,10 @@
-{ ... }: {
+{ config, ... }: {
   services.hyprpaper = {
     enable = true;
-    settings = {
-      preload = "/home/nick/Pictures/wallpaper.jpg";
-      wallpaper = ", /home/nick/Pictures/wallpaper.jpg";
+    settings.wallpaper = {
+      monitor = "";
+      path = "${config.home.homeDirectory}/Pictures/PIA21972.png";
+      fit_mode = "cover";
     };
   };
 }

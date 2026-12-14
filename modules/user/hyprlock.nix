@@ -1,4 +1,4 @@
-{ ... }: {
+{ config, ... }: {
   programs.hyprlock = {
     enable = true;
     settings = {
@@ -19,8 +19,8 @@
       };
 
       background = {
-        monitor = "";        
-        path = "screenshot";
+        monitor = "";
+        path = "${config.home.homeDirectory}/Pictures/PIA21972.png";
         blur_passes = 3;
       };
 
