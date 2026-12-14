@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }: {
+{ pkgs, ... }: {
   imports = [
     ../../imports/user-modules.nix
   ];
@@ -19,8 +19,9 @@
     x11.enable = true;
     x11.defaultCursor = "rose-pine-cursor";
   };
-
+  
   home.packages = with pkgs; [
+    opencode
     discord
     spotify
     pandoc

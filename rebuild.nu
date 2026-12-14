@@ -2,7 +2,7 @@
 
 def main [] {
     let nixos_flake = "/home/nick/nixos"
-    let projects_dir = "/home/nick/Projects/nick-nix"
+    let projects_dir = "/home/nick/Programming/nick-nix"
 
     home-manager switch --flake $nixos_flake
     if $env.LAST_EXIT_CODE != 0 {

@@ -32,7 +32,7 @@
 
   security.polkit.enable = true;
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.11";
 
-  boot.initrd.luks.devices."luks-b15f75b9-15d7-4d86-b5f7-9ba7323e909e".device = "/dev/disk/by-uuid/b15f75b9-15d7-4d86-b5f7-9ba7323e909e";
+  boot.initrd.luks.devices."luks-266645e0-6b50-4217-a322-5e4d1f051034".device = "/dev/disk/by-uuid/266645e0-6b50-4217-a322-5e4d1f051034";
 }
