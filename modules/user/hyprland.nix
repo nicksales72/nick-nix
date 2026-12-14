@@ -76,13 +76,13 @@
       bind("SUPER + D", dsp.exec_cmd("rofi -show drun"))
       local scratchpad = "special:scratchpad"
       local last_stashed
-      bind("SUPER + minus", function()
+      bind("SUPER + SHIFT + minus", function()
         local window = hl.get_active_window()
         if not window or not window.workspace or window.workspace.name == scratchpad then return end
         last_stashed = "address:" .. window.address
         hl.dispatch(dsp.window.move({ workspace = scratchpad, follow = false }))
       end)
-      bind("SUPER + SHIFT + minus", dsp.workspace.toggle_special("scratchpad"))
+      bind("SUPER + minus", dsp.workspace.toggle_special("scratchpad"))
 
       -- On this keyboard '+' is Shift+=. Restore to the regular workspace
       -- underneath the scratchpad, even if the scratchpad is currently hidden.

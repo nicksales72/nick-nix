@@ -7,9 +7,14 @@
         position = "bottom";
         height = 30;
 
+        "modules-left" = [ "hyprland/workspaces" ];
         "modules-center" = [ ];
         "modules-right"  = [ "pulseaudio" "network" "memory" "temperature" "battery" "clock" ];
 
+        "hyprland/workspaces" = {
+          format = "WS: {name}";
+          "active-only" = true;
+        };
         battery = {
           format = "| BAT: {capacity}%";
           interval = 30;
@@ -23,8 +28,10 @@
           interval = 10;
         };
         network = {
-          "format-disconnected" = "Disconnected";
-          "format-wifi" = "| W: {essid}";
+          "format-ethernet" = "| ETH: {ipaddr}";
+          "format-wifi" = "| WIFI: {ipaddr}";
+          "format-linked" = "| NET: No IP";
+          "format-disconnected" = "| Disconnected";
           interval = 5;
         };
         pulseaudio = {
