@@ -54,7 +54,6 @@
       bind("SUPER + SHIFT + C", dsp.exec_cmd("hyprctl reload"))
       bind("SUPER + SHIFT + R", dsp.exec_cmd("hyprctl reload"))
       bind("SUPER + W", dsp.window.close())
-      bind("SUPER + Q", dsp.window.close())
       bind("SUPER + F", dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
 
       for key, direction in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
