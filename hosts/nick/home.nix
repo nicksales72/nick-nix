@@ -23,6 +23,8 @@
   
   home.packages = with pkgs; [
     opencode
+    anki
+    beeper
     discord
     spotify
     pandoc
