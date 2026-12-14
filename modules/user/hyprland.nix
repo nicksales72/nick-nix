@@ -27,12 +27,11 @@
         { output = "eDP-1"; mode = "preferred"; position = "0x0"; scale = 1; }
       ];
 
-      # Hyprland numbers workspaces from 1; the 0 key selects workspace 10.
-      workspace_rule = {
-        workspace = "10";
-        monitor = "eDP-1";
-        default = true;
-      };
+      # Numeric IDs start at 1, so use a named workspace for 0.
+      workspace_rule = [
+        { workspace = "name:0"; monitor = "eDP-1"; default = true; }
+        { workspace = "1"; monitor = "HDMI-A-1"; default = true; }
+      ];
 
       window_rule = {
         name = "scratchpad";
@@ -63,8 +62,9 @@
         bind("SUPER + SHIFT + " .. key, dsp.window.move({ direction = direction }))
       end
 
-      for workspace = 1, 10 do
-        local key = tostring(workspace % 10)
+      for digit = 0, 9 do
+        local key = tostring(digit)
+        local workspace = digit == 0 and "name:0" or digit
         bind("SUPER + " .. key, dsp.focus({ workspace = workspace }))
         bind("SUPER + SHIFT + " .. key, dsp.window.move({ workspace = workspace, follow = false }))
       end
@@ -74,9 +74,36 @@
       bind("SUPER + B", dsp.exec_cmd("firefox"))
       bind("SUPER + T", dsp.exec_cmd("ghostty"))
       bind("SUPER + D", dsp.exec_cmd("rofi -show drun"))
-      bind("SUPER + SHIFT + minus", dsp.window.move({ workspace = "special:scratchpad", follow = false }))
-      bind("SUPER + SHIFT + equal", dsp.window.float({ action = "toggle" }))
-      bind("SUPER + minus", dsp.workspace.toggle_special("scratchpad"))
+      local scratchpad = "special:scratchpad"
+      local last_stashed
+      bind("SUPER + minus", function()
+        local window = hl.get_active_window()
+        if not window or not window.workspace or window.workspace.name == scratchpad then return end
+        last_stashed = "address:" .. window.address
+        hl.dispatch(dsp.window.move({ workspace = scratchpad, follow = false }))
+      end)
+      bind("SUPER + SHIFT + minus", dsp.workspace.toggle_special("scratchpad"))
+
+      -- On this keyboard '+' is Shift+=. Restore to the regular workspace
+      -- underneath the scratchpad, even if the scratchpad is currently hidden.
+      bind("SUPER + SHIFT + equal", function()
+        local scratch = hl.get_workspace(scratchpad)
+        local monitor = hl.get_active_monitor()
+        if not scratch or not monitor or not monitor.active_workspace then return end
+
+        local window = hl.get_active_window()
+        if not window or not window.workspace or window.workspace.name ~= scratchpad then
+          window = last_stashed and hl.get_window(last_stashed)
+          if not window or not window.workspace or window.workspace.name ~= scratchpad then
+            window = scratch.last_window or scratch:get_windows()[1]
+          end
+        end
+        if not window then return end
+
+        local target = "address:" .. window.address
+        hl.dispatch(dsp.window.move({ window = target, workspace = monitor.active_workspace.addressable_name, follow = true }))
+        hl.dispatch(dsp.window.float({ window = target, action = "unset" }))
+      end)
       bind("SUPER + SHIFT + S", dsp.exec_cmd([[bash -lc 'grim -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png']]))
       bind("SUPER + SHIFT + T", dsp.exec_cmd([[bash -lc 'grim -o HDMI-A-1 ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png']]))
 
