@@ -4,7 +4,7 @@ def main [] {
     let nixos_flake = "/home/nick/nixos"
     let projects_dir = "/home/nick/Programming/nick-nix"
 
-    home-manager switch --flake $nixos_flake
+    home-manager switch --flake $nixos_flake -b backup
     if $env.LAST_EXIT_CODE != 0 {
         echo $"Home-manager switch failed (exit ($env.LAST_EXIT_CODE)). Stopping."
         return $env.LAST_EXIT_CODE

@@ -7,11 +7,12 @@
 
   home.username = "nick";
   home.homeDirectory = "/home/nick";
-  home.stateVersion = "25.11";
+  home.stateVersion = "26.11";
 
   home.file = { };
 
   home.pointerCursor = {
+    enable = true;
     name = "rose-pine-cursor";
     package = pkgs.rose-pine-cursor;
     size = 24;
@@ -34,6 +35,6 @@
     cabal-install
     rose-pine-cursor
     rose-pine-hyprcursor
-    texlive.combined.scheme-full
+    texliveFull
   ];
 }

@@ -1,12 +1,13 @@
 { ... }: {
   programs.git = {
-    enable = true; 
-    userName = "nicksales72";
-    userEmail = "nicksales72@gmail.com";
-    extraConfig = {
+    enable = true;
+    settings = {
+      user = {
+        name = "nicksales72";
+        email = "nicksales72@gmail.com";
+      };
       init.defaultBranch = "main";
-      pull.rebase = "false";
+      pull.rebase = false;
     };
   };
 }
-

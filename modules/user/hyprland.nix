@@ -51,7 +51,7 @@
         "SUPER, K, movefocus, u"
         "SUPER, L, movefocus, r"
 
-        "SUPER, B, exec, brave"
+        "SUPER, B, exec, firefox"
         "SUPER, T, exec, ghostty"
         "SUPER, D, exec, rofi -show drun"
 
