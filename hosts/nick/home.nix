@@ -22,6 +22,8 @@
   };
   
   home.packages = with pkgs; [
+    htop
+    bat
     opencode
     anki
     beeper
