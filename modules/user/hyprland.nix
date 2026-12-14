@@ -27,9 +27,9 @@
         { output = "eDP-1"; mode = "preferred"; position = "0x0"; scale = 1; }
       ];
 
-      # Numeric IDs start at 1, so use a named workspace for 0.
+      # 0 is the key and display name; 10 is the Hyprland workspace ID.
       workspace_rule = [
-        { workspace = "name:0"; monitor = "eDP-1"; default = true; }
+        { workspace = "10"; default_name = "0"; monitor = "eDP-1"; default = true; }
         { workspace = "1"; monitor = "HDMI-A-1"; default = true; }
       ];
 
@@ -62,9 +62,8 @@
         bind("SUPER + SHIFT + " .. key, dsp.window.move({ direction = direction }))
       end
 
-      for digit = 0, 9 do
-        local key = tostring(digit)
-        local workspace = digit == 0 and "name:0" or digit
+      for workspace = 1, 10 do
+        local key = tostring(workspace % 10)
         bind("SUPER + " .. key, dsp.focus({ workspace = workspace }))
         bind("SUPER + SHIFT + " .. key, dsp.window.move({ workspace = workspace, follow = false }))
       end
@@ -102,7 +101,7 @@
 
         local target = "address:" .. window.address
         hl.dispatch(dsp.window.move({ window = target, workspace = monitor.active_workspace.addressable_name, follow = true }))
-        hl.dispatch(dsp.window.float({ window = target, action = "unset" }))
+        hl.dispatch(dsp.window.float({ window = target, action = "off" }))
       end)
       bind("SUPER + SHIFT + S", dsp.exec_cmd([[bash -lc 'grim -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png']]))
       bind("SUPER + SHIFT + T", dsp.exec_cmd([[bash -lc 'grim -o HDMI-A-1 ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png']]))
