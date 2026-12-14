@@ -1,7 +1,8 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   programs.tmux = {
     enable = true;
     clock24 = true;
+    prefix = "C-a";
     
     extraConfig = ''
       set -g default-terminal "screen-256color"
@@ -9,7 +10,7 @@
       set -g mouse on
       set -g history-limit 5000
       set -g status-style bg=colour235,fg=colour136
-      bind r source-file ~/.tmux.conf \; display-message "Config reloaded"
+      bind r source-file "${config.xdg.configHome}/tmux/tmux.conf" \; display-message "Config reloaded"
       bind | split-window -h
       bind - split-window -v
       unbind '"'

@@ -27,6 +27,13 @@
         { output = "eDP-1"; mode = "preferred"; position = "0x0"; scale = 1; }
       ];
 
+      # Hyprland numbers workspaces from 1; the 0 key selects workspace 10.
+      workspace_rule = {
+        workspace = "10";
+        monitor = "eDP-1";
+        default = true;
+      };
+
       window_rule = {
         name = "scratchpad";
         match.workspace = "special:scratchpad";
@@ -45,7 +52,9 @@
 
       local bind = hl.bind
       local dsp = hl.dsp
+      bind("SUPER + SHIFT + C", dsp.exec_cmd("hyprctl reload"))
       bind("SUPER + SHIFT + R", dsp.exec_cmd("hyprctl reload"))
+      bind("SUPER + W", dsp.window.close())
       bind("SUPER + Q", dsp.window.close())
       bind("SUPER + F", dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
 
@@ -54,13 +63,22 @@
         bind("SUPER + SHIFT + " .. key, dsp.window.move({ direction = direction }))
       end
 
+      for workspace = 1, 10 do
+        local key = tostring(workspace % 10)
+        bind("SUPER + " .. key, dsp.focus({ workspace = workspace }))
+        bind("SUPER + SHIFT + " .. key, dsp.window.move({ workspace = workspace, follow = false }))
+      end
+
+      bind("SUPER + mouse:272", dsp.window.drag(), { mouse = true })
+      bind("SUPER + mouse:273", dsp.window.resize(), { mouse = true })
       bind("SUPER + B", dsp.exec_cmd("firefox"))
       bind("SUPER + T", dsp.exec_cmd("ghostty"))
       bind("SUPER + D", dsp.exec_cmd("rofi -show drun"))
       bind("SUPER + SHIFT + minus", dsp.window.move({ workspace = "special:scratchpad", follow = false }))
-      bind("SUPER + SHIFT + equal", dsp.window.move({ workspace = 1, follow = false }))
+      bind("SUPER + SHIFT + equal", dsp.window.float({ action = "toggle" }))
       bind("SUPER + minus", dsp.workspace.toggle_special("scratchpad"))
       bind("SUPER + SHIFT + S", dsp.exec_cmd([[bash -lc 'grim -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png']]))
+      bind("SUPER + SHIFT + T", dsp.exec_cmd([[bash -lc 'grim -o HDMI-A-1 ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png']]))
 
       bind("XF86AudioLowerVolume", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
       bind("XF86AudioRaiseVolume", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
