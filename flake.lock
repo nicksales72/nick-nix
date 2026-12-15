@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797362789,
-        "narHash": "sha256-Rv19MNhhyWdp6Nyd47TRk9neDbpZckniMxl+H0iFYq8=",
+        "lastModified": 1797363638,
+        "narHash": "sha256-HUDrskT8W/MAxo5GRBL+sWYKLjtaLAUQ20Kx3MweTz8=",
         "ref": "refs/heads/main",
-        "rev": "a8a09fa98aba89c7214ff83b6d631aec994b5da1",
-        "revCount": 8,
+        "rev": "a19282977e2784b47ba2d2441c734eab6a000eab",
+        "revCount": 9,
         "type": "git",
         "url": "file:///home/nick/Programming/gitcm"
       },
@@ -57,11 +57,28 @@
         "type": "github"
       }
     },
+    "npdf": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797363668,
+        "narHash": "sha256-yG8XCa52CEe9GWn1N77OrKw4yokX6x9taJ3/a8zFSBo=",
+        "ref": "refs/heads/main",
+        "rev": "a26ff196206089f9f1030fd4b6805ef2e0544a76",
+        "revCount": 4,
+        "type": "git",
+        "url": "file:///home/nick/Programming/npdf"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/nick/Programming/npdf"
+      }
+    },
     "root": {
       "inputs": {
         "gitcm": "gitcm",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "npdf": "npdf"
       }
     }
   },

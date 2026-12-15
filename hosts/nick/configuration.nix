@@ -1,4 +1,4 @@
-{ pkgs, gitcm, ... }: {
+{ pkgs, gitcm, npdf, ... }: {
   imports = [
     ./hardware-configuration.nix
     ../../imports/system-modules.nix
@@ -10,6 +10,7 @@
 
   environment.systemPackages = [
     gitcm.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (pkgs.callPackage "${npdf}/package.nix" {})
   ];
 
   boot.loader.systemd-boot.enable = true;

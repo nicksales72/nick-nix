@@ -11,6 +11,10 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    npdf = {
+      url = "git+file:///home/nick/Programming/npdf";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
@@ -26,7 +30,7 @@
       nixosConfigurations = {
         nixos = lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit (inputs) gitcm; };
+          specialArgs = { inherit (inputs) gitcm npdf; };
           modules = [ ./hosts/nick/configuration.nix ];
         };
       };
