@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, gitcm, ... }: {
   imports = [
     ./hardware-configuration.nix
     ../../imports/system-modules.nix
@@ -7,6 +7,10 @@
   programs.hyprland.enable = true;
 
   nixpkgs.config.allowUnfree = true;
+
+  environment.systemPackages = [
+    gitcm.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

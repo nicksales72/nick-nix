@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "gitcm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797362789,
+        "narHash": "sha256-Rv19MNhhyWdp6Nyd47TRk9neDbpZckniMxl+H0iFYq8=",
+        "ref": "refs/heads/main",
+        "rev": "a8a09fa98aba89c7214ff83b6d631aec994b5da1",
+        "revCount": 8,
+        "type": "git",
+        "url": "file:///home/nick/Programming/gitcm"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/nick/Programming/gitcm"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -39,6 +59,7 @@
     },
     "root": {
       "inputs": {
+        "gitcm": "gitcm",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       }
