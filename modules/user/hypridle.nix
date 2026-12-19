@@ -10,11 +10,11 @@
       };
       listener = [
         {
-          timeout = 600;
+          timeout = 1800;
           "on-timeout" = "hyprlock";
         }
         {
-          timeout = 630;
+          timeout = 1830;
           "on-timeout" = "systemctl suspend";
         }
       ];
