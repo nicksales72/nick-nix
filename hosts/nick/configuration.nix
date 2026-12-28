@@ -27,6 +27,7 @@
     HandlePowerKeyLongPress = "poweroff";
   };
 
+  hardware.rtl-sdr.enable = true;
   services.udev.packages = with pkgs; [ vial ];
 
   services.power-profiles-daemon.enable = false;
