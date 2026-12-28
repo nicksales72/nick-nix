@@ -29,6 +29,7 @@
     beeper
     discord
     spotify
+    sdrpp
     pandoc
     gimp
     vial
