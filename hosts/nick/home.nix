@@ -32,6 +32,7 @@
     sdrpp
     pandoc
     gimp
+    freecad
     vial
     lean4
     go
